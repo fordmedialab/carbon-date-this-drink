@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon date this drink</title>
+<meta name="claude:search" content="A guessing game built from 133 vintage cocktail books printed between 1862 and 1951. You read a recipe as it was printed and guess the era it came from, then see the book, the year and the tell. Below the game are a chart of how ingredients rose and fell by decade, a ranking of the most-named brands, and period toasts. Styled as a stained bar menu on aged paper with glass rings and bitters splashes.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cormorant+SC:wght@500;600;700&family=Special+Elite&display=swap">
+<style>
+:root{
+  /* one world: a bar menu card that has seen some nights. single column, ledger rules, rubber stamps */
+  --paper:#e6d8b8; --paper-deep:#d7c59c; --ink:rgba(38,24,12,.9); --ink-soft:rgba(70,48,26,.82); --bitters:#8a1f14; --stain:#6e3e14; --rule:#8f7750;
+  --display:"Cormorant SC","Iowan Old Style",Georgia,serif; --body:"Cormorant Garamond","Iowan Old Style",Georgia,serif; --ledger:"Cormorant SC","Iowan Old Style",Georgia,serif; --type:"Special Elite","Courier New",monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:19px;line-height:1.45;
+  background-image:radial-gradient(ellipse at 50% 0%,transparent 55%,rgba(110,62,20,.16) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--bitters);outline-offset:3px}
+.page{position:relative;max-width:780px;margin:0 auto;padding:28px 20px 80px;overflow:hidden}
+#stains{position:absolute;inset:0;pointer-events:none;z-index:0}
+.page>*:not(#stains){position:relative;z-index:1}
+.ring{position:absolute;border-radius:50%;mix-blend-mode:multiply;filter:url(#rough);
+  background:radial-gradient(closest-side,transparent 74%,rgba(110,62,20,.10) 77%,rgba(110,62,20,.42) 81%,rgba(110,62,20,.16) 86%,transparent 90%)}
+.ring.fresh{animation:soak 1.2s ease-out}
+.drop{position:absolute;border-radius:50%;background:rgba(138,31,20,.55);mix-blend-mode:multiply;filter:url(#rough)}
+@keyframes soak{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.rule{border:0;border-top:3px double var(--rule);margin:26px 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="10"/></filter></svg>
+<div class="page">
+<div id="stains" aria-hidden="true"></div>
+
+<style>
+.mast{text-align:center;padding-top:8px}
+.mast .house{font-family:var(--ledger);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.mast h1{font-size:clamp(40px,9vw,68px);line-height:1;margin:10px 0 8px}
+.mast p{margin:0 auto;max-width:34em;color:var(--ink-soft);font-style:italic}
+.mast .src{font-style:normal;font-family:var(--display);color:var(--ink);font-size:21px;margin-top:10px}
+</style>
+<header class="mast">
+  <div class="house">From the private library of Professor Thaddeus Q. Swizzlewick<br>Mixologist Extraordinary to Several Crowned Heads of Europe (Deposed)</div>
+  <h1>Carbon Date This Drink</h1>
+  <p class="src">133 cocktail books &middot; 1862 to 1951 &middot; about 32,000 printed recipes</p>
+  <p>Each recipe is one printing from one book. Say when that book was printed, not when the drink was invented. The measures, the bottles and the sweeteners give it away.</p>
+</header>
+<hr class="rule">
+
+<style>
+.card{background:rgba(255,250,235,.42);border:1px solid var(--rule);padding:22px 22px 24px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 6px 18px rgba(60,35,10,.12)}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--ledger);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.bar button{background:none;border:0;border-bottom:1px dotted var(--ink-soft);padding:0;text-transform:uppercase;letter-spacing:.08em;font-family:var(--ledger);font-size:13px}
+.name{font-size:clamp(28px,6vw,40px);margin:14px 0 4px}
+.spec{list-style:none;margin:10px 0 18px;padding:0;font-size:21px}
+.spec li{padding:5px 0;border-bottom:1px dotted var(--rule)}
+.spec li.how{font-style:italic;color:var(--ink-soft);border-bottom:0;font-size:18px}
+.ask{font-family:var(--display);font-size:20px;margin:0 0 10px}
+.eras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:520px){.eras{grid-template-columns:repeat(2,1fr)}}
+.eras button{background:rgba(255,250,235,.55);border:1.5px solid var(--ink);padding:10px 8px;text-align:center;line-height:1.2;transition:transform .12s,background .12s}
+.eras button b{display:block;font-family:var(--ledger);font-size:17px;font-weight:700}
+.eras button span{font-size:15px;font-style:italic;color:var(--ink-soft)}
+.eras button:hover:not(:disabled){background:var(--paper-deep);transform:translateY(-1px)}
+.eras button:disabled{cursor:default;opacity:.55}
+.eras button.right{opacity:1;background:var(--ink);color:var(--paper)}
+.eras button.right span{color:var(--paper-deep)}
+.eras button.wrong{opacity:1;border-color:var(--bitters);color:var(--bitters);text-decoration:line-through}
+.reveal{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start}
+@media (max-width:520px){.reveal{grid-template-columns:1fr}}
+.stamp{font-family:var(--ledger);font-weight:700;color:var(--bitters);border:3px solid var(--bitters);border-radius:6px;padding:6px 12px 4px;font-size:34px;line-height:1;transform:rotate(-7deg);filter:url(#rough);opacity:.85;justify-self:start;text-align:center}
+.stamp small{display:block;font-size:11px;letter-spacing:.14em;margin-top:4px}
+.reveal h3{font-size:22px}
+.reveal .book{font-style:italic;color:var(--ink-soft);margin:2px 0 8px}
+.reveal p{margin:0 0 10px}
+.next{background:var(--bitters);color:#f6ead0;border:0;padding:10px 20px;font-family:var(--display);font-size:20px;margin-top:6px}
+.next:hover{background:#6f170e}
+.final{text-align:center;padding:10px 0}
+.final .big{font-family:var(--ledger);font-size:56px;font-weight:700;color:var(--bitters);line-height:1}
+.final h3{font-size:30px;margin:8px 0}
+</style>
+<main>
+<section class="card" id="game" aria-live="polite">
+  <div id="cardstains" aria-hidden="true"></div>
+  <div class="bar"><span id="round">Round 1 of 8</span><span id="score">Score 0</span><button id="snd" type="button" aria-pressed="false">Sound off</button></div>
+  <div id="stage">
+    <h2 class="name">The French &ldquo;75&rdquo;</h2>
+    <ul class="spec"><li>2 jiggers Gordon water</li><li>1 part lemon juice</li><li>A spoonful of powdered sugar</li><li>Cracked ice</li><li class="how">Fill up the rest of a tall glass with champagne.</li></ul>
+    <p class="ask">When was this version printed?</p>
+    <div class="eras"></div>
+  </div>
+</section>
+</main>
+<hr class="rule">
+
+<style>
+.sec h2{font-size:34px}
+.sec .lede{color:var(--ink-soft);font-style:italic;margin:4px 0 14px;max-width:36em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chips button{background:none;border:1px solid var(--rule);padding:3px 10px;font-size:16px;border-radius:2px}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pairs{font-size:16px;margin-bottom:12px;color:var(--ink-soft)}
+.pairs button{background:none;border:0;border-bottom:1px dotted var(--ink-soft);padding:0;margin-right:14px;font-style:italic}
+#chart{width:100%;height:auto;display:block;font-family:var(--ledger)}
+.note{font-family:var(--ledger);font-size:12.5px;color:var(--ink-soft);margin-top:8px;line-height:1.4}
+</style>
+<section class="sec" id="ledger">
+  <h2>The Ledger</h2>
+  <p class="lede">How often each ingredient turns up, decade by decade, as a share of every recipe parsed from the collection.</p>
+  <div class="pairs">Try: <button type="button" data-pair="grenadine|raspberry syrup">the red sweetener swap</button><button type="button" data-pair="brandy / cognac|gin">brandy gives way to gin</button><button type="button" data-pair="dry vermouth|sweet vermouth">dry catches sweet</button><button type="button" data-pair="santa cruz rum|cuban / light rum|vodka">the newcomers</button></div>
+  <div class="chips" id="chips"></div>
+  <svg id="chart" viewBox="0 0 740 330" role="img" aria-label="Line chart of ingredient share by decade"></svg>
+  <p class="note">Percent of parsed recipes in each decade that name the ingredient. Machine-parsed, so approximate. Only four titles cover the 1860s and thirty-two cover the 1930s; early decades swing with single books.</p>
+</section>
+<hr class="rule">
+
+<style>
+.brands{display:grid;gap:7px;margin-top:6px}
+.brow{display:grid;grid-template-columns:150px 1fr 44px;gap:10px;align-items:center;font-size:18px}
+@media (max-width:520px){.brow{grid-template-columns:110px 1fr 36px;font-size:16px}}
+.brow .bar2{height:15px;background:var(--ink);opacity:.82;filter:url(#rough)}
+.brow .n{font-family:var(--ledger);font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.aside{border-left:3px solid var(--bitters);padding:2px 0 2px 14px;margin-top:18px;max-width:36em}
+</style>
+<section class="sec" id="back-bar">
+  <h2>The Back Bar</h2>
+  <p class="lede">Bottles ranked by how many different titles call for them by name, out of <span id="nworks">112</span>. Tap a decade to wind the shelf back, or play the whole century.</p>
+  <div class="race"><div class="when"><b id="decade">1950s</b><span id="sofar"></span></div>
+  <div class="ctl"><button type="button" id="play">Play the century</button><button type="button" id="mode" aria-pressed="false">Count every recipe mention</button></div></div>
+  <div class="ticks" id="ticks" role="group" aria-label="Jump to a decade"></div>
+  <div class="brands" id="brands"></div>
+  <div class="detail" id="detail" aria-live="polite">Tap a bottle for its history and what the books say about it.</div>
+  <p class="note">Brand histories from each brand's Wikipedia entry, read December 2026. Book notes are from the collection itself.</p>
+  <p class="aside" id="boston"></p>
+</section>
+<hr class="rule">
+
+<style>
+.toast{text-align:center}
+.toast blockquote{font-size:clamp(24px,5vw,32px);line-height:1.25;margin:10px auto;max-width:22em;font-style:italic;text-wrap:balance}
+.toast cite{display:block;font-family:var(--ledger);font-size:13px;letter-spacing:.08em;font-style:normal;color:var(--ink-soft);margin-bottom:14px}
+.toast button{background:none;border:1.5px solid var(--ink);padding:8px 18px;font-family:var(--display);font-size:19px}
+footer{margin-top:34px;font-family:var(--ledger);font-size:12.5px;color:var(--ink-soft);text-align:center;line-height:1.5}
+</style>
+<section class="sec toast" id="toasts">
+  <h2>One for the Road</h2>
+  <blockquote id="quote">Here&rsquo;s to the National Bird&mdash;the swallow.</blockquote>
+  <cite id="qsrc">Judge Jr., Here&rsquo;s How!, 1927</cite>
+  <button type="button" id="pour">Pour another toast</button>
+</section>
+<footer>Recipes and toasts are quoted as printed, spelling included. Dates are edition dates from each title page.<br>Drink like it&rsquo;s 1862: slowly, and with a toasted cracker on top.<br>Built by <a href="https://bykyleford.com" style="color:inherit">Kyle Ford</a> from his own shelf of old bar books.</footer>
+</div>
+
+<style>
+/* v2: printed on the sheet, not laid over it */
+body{font-size:22px;font-weight:500;line-height:1.38;background-image:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(233,220,188,.38),rgba(233,220,188,.38)),#e2d2ad url(paper.jpg) center/cover no-repeat}
+h1,h2,.name,.reveal h3,.final h3{font-weight:600;filter:url(#ink)}
+.mast h1{letter-spacing:.01em}
+.mast .house,.bar,.bar button,.note,footer,.toast cite{font-family:var(--ledger);font-weight:600;letter-spacing:.14em;font-size:15px;text-transform:lowercase}
+.note,footer{letter-spacing:.04em;font-size:16px;text-transform:none;font-family:var(--body);font-style:italic}
+.card{position:relative;border:0;border-radius:3px;padding:30px 30px 32px;transform:rotate(-.5deg);
+  background:linear-gradient(rgba(251,245,230,.86),rgba(251,245,230,.86)),url(paper.jpg) 30% 70%/1100px auto;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),inset 0 0 40px rgba(110,62,20,.10),0 1px 2px rgba(60,35,10,.35),0 10px 14px -6px rgba(60,35,10,.35),0 26px 40px -14px rgba(60,35,10,.38)}
+.card::after{content:"";position:absolute;inset:10px;border:1px solid rgba(70,48,26,.38);outline:1px solid rgba(70,48,26,.18);outline-offset:3px;pointer-events:none}
+#cardstains{position:absolute;inset:0;overflow:hidden;border-radius:3px;pointer-events:none}
+.card>*:not(#cardstains){position:relative}
+@media (max-width:520px){.card{padding:24px 20px 26px;transform:none}}
+.spec{font-size:24px}.spec li.how{font-size:21px}
+.eras button{background:none;border:1.4px solid var(--ink);border-radius:1px;filter:url(#ink)}
+.eras button b{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:.03em}
+.eras button span{font-size:18px}
+.eras button:hover:not(:disabled){background:rgba(110,62,20,.14)}
+.stamp,.final .big{font-family:var(--type);font-weight:400}
+.stamp small{font-family:var(--type)}
+.next,.toast button,.chips button{filter:url(#ink)}
+.chips button{font-size:19px;border-color:var(--ink-soft)}.pairs{font-size:19px}
+.brow{font-size:21px}.brow .n,#chart{font-family:var(--body);font-weight:600}.brow .n{font-size:19px}
+.brow .bar2{background:rgba(38,24,12,.82);height:13px}
+.rule{border-top-color:rgba(70,48,26,.55)}
+.toast blockquote{font-weight:500}
+</style>
+<style>
+/* v3: bitters only, things move */
+mark.tell{background:none;color:var(--bitters);border-bottom:2px solid var(--bitters);animation:rise .5s ease-out}
+.drop.pale{background:rgba(120,78,30,.42)}
+.drop{animation:soak .7s ease-out}
+.bar2{transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.eras.fresh button{animation:nudge 3.2s ease-in-out infinite}
+.eras.fresh button:nth-child(2){animation-delay:.18s}.eras.fresh button:nth-child(3){animation-delay:.36s}.eras.fresh button:nth-child(4){animation-delay:.54s}.eras.fresh button:nth-child(5){animation-delay:.72s}.eras.fresh button:nth-child(6){animation-delay:.9s}
+.eras button:disabled{animation:none}
+@keyframes nudge{0%,70%,100%{transform:none}78%{transform:translateY(-4px) rotate(-.6deg)}86%{transform:translateY(1px) rotate(.4deg)}}
+.ask::after{content:"  Every recipe here was picked because its wording gives the era away. The giveaways are underlined once you answer.";font-family:var(--body);font-style:italic;font-size:19px;color:var(--ink-soft)}
+.reveal{animation:rise .5s ease-out}.stamp{animation:thump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes thump{from{opacity:0;transform:rotate(-7deg) scale(2.2)}to{opacity:.85;transform:rotate(-7deg)}}
+#quote{transition:opacity .35s,transform .35s}#quote.out{opacity:0;transform:translateY(8px)}
+</style>
+<style>
+/* v4: back bar race */
+.race{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:6px 0 8px}
+.when b{font-family:var(--display);font-size:clamp(44px,10vw,64px);line-height:.9;font-weight:700;display:block;filter:url(#ink)}
+.when span{font-style:italic;color:var(--ink-soft);font-size:19px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap}
+.ctl button{background:none;border:1.4px solid var(--ink);padding:7px 14px;font-family:var(--display);font-size:19px;font-weight:600;filter:url(#ink)}
+#play{background:var(--bitters);border-color:var(--bitters);color:#f6ead0}
+.ctl button[aria-pressed="true"]{background:var(--ink);color:#f6ead0}
+.ticks{display:flex;gap:4px;margin-bottom:12px}
+.ticks button{flex:1;min-width:0;background:none;border:0;border-top:3px solid rgba(70,48,26,.35);padding:4px 0;font-family:var(--display);font-size:16px;font-weight:600;color:var(--ink-soft)}
+.ticks button[aria-pressed="true"]{border-top-color:var(--bitters);color:var(--bitters)}
+.brands{position:relative;display:block;overflow:hidden}
+.brow{position:absolute;left:0;right:0;top:0;height:32px;background:none;border:0;padding:0;text-align:left;font-family:var(--body);font-weight:500;transition:transform .8s cubic-bezier(.3,.8,.3,1),opacity .5s}
+.brow .bar2{transition:width .8s cubic-bezier(.3,.8,.3,1),background .3s;filter:none;border-radius:1px}
+.brow:hover .bar2,.brow.pick .bar2{background:var(--bitters)}.brow.pick span:first-child{color:var(--bitters);font-weight:700}
+.brow.house .bar2{background:repeating-linear-gradient(-45deg,rgba(138,31,20,.85) 0 6px,rgba(138,31,20,.45) 6px 12px)}
+.detail{min-height:7.5em;margin:14px 0 0;max-width:36em;border-top:1px dotted var(--rule);padding-top:10px}.detail span{display:block;margin-top:6px}.detail .dn{font-family:var(--display);font-size:28px;font-weight:700;color:var(--bitters);display:block;filter:url(#ink)}.detail .ds{font-style:italic;color:var(--ink-soft);font-size:19px;margin-top:0}.detail .di i{font-family:var(--display);font-style:normal;font-weight:700;letter-spacing:.04em}
+</style>
+<script>
+const DATA={"trends": {"grenadine": [0.0, 0.0, 0.0, 0.0, 2.0, 3.4, 5.4, 8.8, 9.9, 9.7], "raspberry syrup": [10.4, 6.7, 7.3, 5.8, 3.7, 5.7, 5.1, 2.9, 2.4, 1.2], "brandy / cognac": [32.9, 40.0, 34.4, 30.3, 25.8, 25.7, 24.1, 18.9, 21.0, 18.0], "gin": [7.1, 11.6, 5.9, 8.8, 7.2, 13.2, 18.9, 31.2, 30.4, 30.6], "old tom gin": [0.0, 0.0, 2.6, 3.0, 3.9, 2.5, 1.3, 1.8, 0.7, 0.9], "dry vermouth": [0.0, 0.0, 0.0, 0.3, 2.8, 4.8, 8.1, 13.2, 13.3, 13.1], "sweet vermouth": [0.0, 0.0, 0.0, 0.2, 3.1, 7.2, 6.7, 12.0, 12.2, 10.7], "nutmeg": [16.0, 15.1, 14.7, 11.8, 10.8, 6.9, 9.7, 4.5, 5.3, 4.0], "lime": [1.1, 2.2, 4.0, 5.4, 3.9, 5.1, 2.6, 8.7, 9.4, 13.4], "absinthe / pastis": [1.6, 0.4, 1.5, 6.4, 4.7, 6.4, 4.3, 6.6, 7.3, 7.8], "santa cruz rum": [1.3, 4.4, 6.6, 4.4, 2.4, 2.4, 0.7, 0.5, 0.4, 0.1], "jamaica rum": [5.3, 7.1, 16.5, 7.6, 5.8, 5.0, 2.7, 3.9, 3.9, 3.3], "cuban / light rum": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.7, 3.5, 6.3, 9.1], "vodka": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.6, 0.8, 2.8], "triple sec / cointreau": [0.0, 0.0, 0.0, 0.0, 0.1, 0.6, 0.8, 2.8, 4.0, 6.2], "apricot brandy": [3.1, 0.9, 0.4, 1.0, 1.0, 2.5, 2.6, 5.5, 4.6, 4.5], "orange bitters": [0.7, 0.9, 0.4, 2.0, 6.0, 5.5, 3.9, 7.2, 6.7, 3.6], "maraschino": [5.8, 4.0, 7.7, 11.0, 7.2, 9.7, 5.1, 6.5, 8.0, 7.1]}, "decades": [1860, 1870, 1880, 1890, 1900, 1910, 1920, 1930, 1940, 1950], "brands": [["Angostura", 92, 3058, [1, 1, 1, 3, 11, 8, 15, 32, 23, 2]], ["Chartreuse", 86, 971, [2, 2, 1, 5, 12, 8, 13, 26, 22, 2]], ["Bénédictine", 86, 771, [0, 0, 2, 5, 9, 7, 15, 29, 21, 2]], ["Cointreau", 57, 700, [0, 0, 0, 1, 0, 2, 7, 28, 20, 2]], ["Bacardi", 56, 725, [0, 0, 0, 0, 0, 2, 10, 25, 19, 2]], ["Dubonnet", 53, 533, [0, 0, 0, 0, 1, 6, 7, 20, 18, 2]], ["Amer Picon", 45, 216, [0, 0, 0, 0, 3, 6, 5, 17, 13, 2]], ["Apollinaris", 42, 294, [0, 0, 1, 3, 8, 7, 8, 10, 5, 0]], ["Plymouth", 41, 295, [1, 0, 0, 2, 8, 5, 5, 10, 8, 2]], ["Fernet-Branca", 39, 135, [0, 0, 0, 1, 2, 3, 6, 14, 13, 2]], ["Grand Marnier", 38, 269, [0, 0, 0, 0, 1, 4, 5, 14, 13, 2]], ["Crème Yvette", 37, 195, [0, 0, 0, 0, 4, 4, 5, 10, 13, 2]], ["Gordon's", 35, 453, [0, 0, 0, 1, 5, 3, 6, 13, 6, 1]], ["Peychaud's", 35, 145, [0, 0, 0, 0, 3, 4, 4, 11, 12, 2]], ["Byrrh", 30, 72, [0, 0, 0, 0, 0, 4, 5, 9, 11, 1]], ["Pernod", 29, 365, [0, 0, 0, 0, 0, 0, 3, 10, 14, 2]], ["Mumm", 27, 2, [1, 0, 1, 4, 3, 1, 3, 7, 8, 0]], ["Calisaya", 26, 80, [0, 0, 0, 1, 4, 4, 4, 7, 5, 1]], ["Cinzano", 23, 88, [0, 0, 0, 0, 0, 1, 0, 9, 11, 2]], ["Guinness", 22, 16, [0, 0, 0, 1, 3, 1, 3, 7, 6, 2]], ["Canadian Club", 21, 194, [0, 0, 0, 0, 3, 0, 2, 8, 8, 2]], ["Bols", 20, 240, [1, 0, 0, 0, 1, 2, 3, 8, 4, 1]], ["Heidsieck", 20, 19, [0, 0, 0, 2, 3, 1, 1, 7, 6, 1]], ["Booth's", 19, 246, [0, 0, 0, 0, 3, 1, 4, 7, 3, 1]], ["Campari", 19, 62, [0, 0, 0, 0, 0, 0, 3, 7, 7, 2]], ["Martell", 18, 79, [0, 0, 0, 2, 2, 2, 0, 8, 3, 1]], ["Cherry Heering", 17, 17, [1, 1, 0, 2, 2, 1, 1, 4, 4, 1]], ["Moët & Chandon", 17, 7, [1, 0, 0, 4, 2, 0, 1, 5, 5, 0]], ["Forbidden Fruit", 17, 49, [0, 0, 0, 1, 1, 1, 0, 6, 6, 2]], ["Noilly Prat", 17, 117, [0, 0, 0, 0, 0, 1, 3, 10, 4, 1]], ["Old Mr. Boston", 1, 1267, [0, 0, 0, 0, 0, 0, 0, 1, 1, 0]]], "nworks": 112, "boston": 1267, "wd": [4, 2, 1, 7, 12, 10, 19, 32, 23, 2]};
+const ERAS=[["1862–1887","Jerry Thomas years"],["1892–1909","Gilded Age"],["1910–1914","Last call"],["1920–1929","The dry years"],["1930–1939","Repeal"],["1940–1951","War and tiki"]];
+const R=[
+[0,"Gin Cocktail",1862,"How to Mix Drinks, Jerry Thomas",["3 or 4 dashes of gum syrup","2 do. bitters (Bogart's)","1 wine-glass of gin","1 or 2 dashes of Curaçoa","1 small piece lemon peel"],"Fill one-third full of fine ice, shake well, and strain.","“Do.” is ditto, and “Bogart's” is the 1862 printer mangling Boker's bitters. Gin here means Holland gin; London dry is decades away."],
+[0,"Japanese Cocktail",1862,"How to Mix Drinks, Jerry Thomas",["1 table-spoonful of orgeat syrup","½ teaspoonful of Bogart's bitters","1 wine-glass of brandy","1 or 2 pieces of lemon peel"],"Fill the tumbler one-third with ice, and stir well with a spoon.","Brandy and the wine-glass measure. Brandy is in a third of the collection's 1860s recipes and under a fifth by the 1950s."],
+[0,"Brandy Champerelle",1862,"How to Mix Drinks, Jerry Thomas",["⅓ brandy","⅓ Bogart's bitters","⅓ Curaçoa"],"Use small wine-glass. This is a delicious French café drink.","A third of the glass is bitters. Nobody after 1900 would print that with a straight face."],
+[0,"Brandy Flip",1862,"How to Mix Drinks, Jerry Thomas",["1 teaspoonful of sugar","1 wine-glass of brandy","Hot water, one-third of the tumbler"],"Mix, place a toasted cracker on top, and grate nutmeg over it.","The toasted cracker. Also the nutmeg: it is in 16% of 1860s recipes and 4% by the 1950s."],
+[0,"Hot Spiced Rum",1875,"The American Bar-Tender",["2 lumps of sugar","1 glass of Jamaica rum","½ tea spoonful of mixed spices","1 piece of butter"],"Fill the tumbler with hot water.","Lumps, a glass, a piece. Nothing is measured in anything you could buy at a bar supply shop."],
+[0,"Absinthe Cocktail",1887,"Bar-Tender's Guide, Jerry Thomas, 1887 edition",["2 dashes of Anisette","1 dash of Angostura bitters","1 pony-glass of Absinthe"],"Pour about one wine-glass of water into the tumbler in a small stream from the ice pitcher.","Pony-glass and wine-glass in one recipe, and Angostura has replaced Boker's. That swap happens between the 1862 and 1887 editions."],
+[0,"Brandy Scaffa",1887,"Bar-Tender's Guide, Jerry Thomas, 1887 edition",["½ fine old brandy","½ Maraschino","2 dashes of Angostura bitters"],"Use small wine-glass.","No ice at all. The scaffa is a room-temperature drink and it does not survive into the cocktail-glass era."],
+[1,"The Opal",1892,"The Flowing Bowl, William Schmidt",["A goblet with ice","2 dashes of gum","1 pony of absinthe","1 dash of maraschino"],"Stir well, strain into a cocktail glass; pour a little crème de menthe in the centre, which will go to the bottom.","“The Only William” loved a stunt. Gum syrup and a pony measure put it before 1900; the showmanship puts it in the 1890s."],
+[1,"Kirschwasser Punch",1895,"Official Handbook, Bartenders' Association of New York",["3 teaspoonfuls of fine sugar","2 dashes of lemon juice","3 dashes of yellow chartreuse","1 glass of kirschwasser"],"Mix well, trim with fruit, serve with straws.","“Trim with fruit, serve with straws” is the cobbler-era garnish instruction. It fades fast after 1900."],
+[1,"Coffee Cocktail",1903,"The Complete Buffet Guide, V. B. Lewis",["1 fresh egg","1 teaspoonful powdered sugar","1 wine-glass port wine","1 pony best brandy"],"Shake well and strain into a medium-sized goblet, grate a little nutmeg on top.","There is no coffee in it and there never was. It first shows up in the collection in the 1887 Jerry Thomas."],
+[1,"Old-Fashioned Whiskey Cocktail",1906,"Louis' Mixed Drinks, Louis Muckensturm",["Two dashes of orange bitters","One dash of Maraschino","One-half a bar-glass of Rye whiskey"],"Stir well, and strain into a cocktail-glass. Squeeze in the oil from a piece of lemon-peel.","Already called old-fashioned in 1906, and already being improved with maraschino. Orange bitters peak in the 1900s."],
+[1,"Dry Martini Cocktail",1906,"Louis' Mixed Drinks, Louis Muckensturm",["Two dashes of orange bitters","One dash of Curaçao","One liqueur-glass of French Vermouth","Two liqueur-glasses of dry gin"],"Stir well and strain into a cocktail-glass. Squeeze a piece of lemon-peel on top.","Two-to-one, in 1906, with a dash of curaçao. Across the collection, equal parts stays the usual Martini into the 1930s."],
+[1,"Manhattan Cocktail",1909,"Modern American Drinks, George J. Kappeler",["Two dashes gum-syrup","Two dashes Peychaud or Angostura bitters","One half-jigger Italian vermouth","One-half jigger whiskey"],"Mix, strain into cocktail-glass. Add a piece of lemon-peel.","Equal parts, sweetened with gum. The jigger has arrived; the two-to-one Manhattan does not become the norm here until the 1940s."],
+[1,"Brant Cocktail",1909,"Modern American Drinks, George J. Kappeler",["Two dashes Angostura bitters","One-third of a jigger white crème de menthe","Two-thirds of a jigger brandy"],"Mix well. Strain into cocktail-glass; twist a piece of lemon-peel over the top.","A Stinger with bitters before the Stinger had a name. The Stinger itself first appears here in 1914."],
+[2,"Palmetto Cocktail",1910,"Jack's Manual, J. A. Grohusko",["3 dashes Angostura bitters","50% Santa Cruz rum","50% Italian Vermouth"],"Stir well, strain into cocktail glass and serve.","Jack's Manual writes proportions as percentages. Santa Cruz rum is nearly gone from the books by the 1920s."],
+[2,"Tuxedo Cocktail",1914,"Drinks, Jacques Straub",["1 dash maraschino","3 dashes Angostura bitters","1 dash absinthe","⅔ jigger dry gin","⅓ jigger French vermouth","1 barspoon of sherry wine"],"Stir well.","Straub writes everything in fractions of a jigger and wastes no words. Absinthe had been banned in the United States for two years."],
+[2,"Pick-Me-Up Cocktail",1914,"Drinks, Jacques Straub",["⅓ jigger cognac","⅓ jigger Italian vermouth","⅓ jigger absinthe"],"Frappé.","One-word method. A third of the glass is a spirit that was already illegal to import."],
+[2,"Rossington Cocktail",1914,"Drinks, Jacques Straub",["⅓ jigger Italian vermouth","⅔ jigger Tom gin","Orange peel"],"Stir well.","Old Tom is on its way out. It is in about 4% of 1900s recipes and under 1% by the 1940s."],
+[2,"Canadian Fizz",1914,"Drinks, Jacques Straub",["Juice of one lime","1 barspoonful of sugar","1 jigger gin","1 egg"],"Shake well, strain and fill glass with siphon.","The siphon. Also a whole egg in a fizz, which the 1930s books mostly split into silver and golden."],
+[2,"Rickey",1914,"New Bartender's Guide, I. & M. Ottenheimer",["1 lump ice in tall thin champagne glass","½ lime, squeezed, seeds and skin dropped in","1 jigger gin"],"Fill up with seltzer and serve with spoon.","Served with a spoon, shell and seeds in the glass. A ten-cent pocket guide from the last years before the taps went dry."],
+[2,"Golden Slipper",1914,"Drinks, Jacques Straub",["¼ yellow chartreuse","1 whole egg","Fill glass with eau de vie de Dantzig"],"Use sherry glass.","Goldwasser and an unbroken egg yolk in a sherry glass. Chartreuse is named in 86 of the 112 titles in this collection."],
+[3,"The French “75”",1927,"Here's How!, Judge Jr.",["2 jiggers Gordon water","1 part lemon juice","A spoonful of powdered sugar","Cracked ice"],"Fill up the rest of a tall glass with champagne.","“Gordon water” is Judge Jr.'s Prohibition wink for gin. His note on the drink: “This drink is really what won the War for the Allies.”"],
+[3,"The Cubano",1927,"Here's How!, Judge Jr.",["½ Gordon water","½ vermouth","4 drops of Kummel","4 drops of Chartreuse","2 drops of pineapple syrup"],"Contributed by Owen Hutchinson and it explains why Cuba is a free country!","Gordon water again, measured in drops. Americans were drinking in Havana, and the books started naming drinks after it."],
+[3,"The Mule's Hind Leg",1927,"Here's How!, Judge Jr.",["⅕ Gordon water","⅕ bénédictine","⅕ Applejack","⅕ Apricot brandy","⅕ maple syrup"],"This title is not an exaggeration. We know. We tried it!","Applejack and maple syrup are what you could get. Apricot brandy doubles its share of recipes between the 1920s and 1930s."],
+[3,"Alexander Substitute",1929,"Drawn from the Wood, Frank Shay",["One half Gin","One half soft Coffee Ice Cream"],"","Ice cream doing the work of cream and crème de cacao. Only Prohibition produces a recipe like this."],
+[3,"Deep Sea Cocktail",1922,"Cocktails: How to Mix Them, Robert Vermeire",["¼ gill of Old Tom Gin","¼ gill of French Vermouth","1 dash of Orange Bitters","1 dash of Absinthe"],"Strain into a cocktail-glass, add an olive and squeeze lemon-peel on top.","The gill is a London measure. While America was dry, the serious books came out of London and Paris."],
+[3,"Chinese Cocktail",1922,"Cocktails: How to Mix Them, Robert Vermeire",["1 or 2 dashes of Angostura Bitters","3 dashes of Maraschino","3 dashes of Curaçao","3 dashes of Grenadine","½ gill of Jamaica Rum"],"Stir up well, strain into a cocktail-glass.","Gills and grenadine. Grenadine passes raspberry syrup as the red sweetener during the 1920s."],
+[3,"Medium Martini",1922,"Cocktails: How to Mix Them, Robert Vermeire",["¼ gill of Gin","⅛ gill of Italian Vermouth","⅛ gill of French Vermouth"],"","Vermeire sorts Martinis into dry, medium and sweet by which vermouth goes in. The gin share is the same in all three."],
+[4,"Jockey Club Cocktail",1930,"The Savoy Cocktail Book, Harry Craddock",["1 Dash Orange Bitters","1 Dash Angostura Bitters","2 Dashes Crème de Noyau","4 Dashes Lemon Juice","¾ Glass Dry Gin"],"Shake well and strain into cocktail glass.","Savoy house style: dashes and fractions of a glass, and every method ends the same way."],
+[4,"Blackthorn Cocktail",1930,"The Savoy Cocktail Book, Harry Craddock",["3 Dashes Angostura Bitters","3 Dashes Absinthe","½ Irish Whisky","½ French Vermouth"],"Shake well and strain into cocktail glass.","Craddock shakes everything, including this. Dry vermouth overtakes sweet across the collection in these years."],
+[4,"After Supper Cocktail",1930,"The Savoy Cocktail Book, Harry Craddock",["½ Apricot Brandy","½ Curaçao","4 Dashes Lemon Juice"],"Shake well and strain into cocktail glass.","Two liqueurs and no spirit. Apricot brandy is at its peak in the 1930s books."],
+[4,"Bijou Cocktail",1930,"Good Cheer",["⅓ shot green chartreuse","⅓ shot dry gin","⅓ shot Italian vermouth"],"Shake.","“Shot” as a unit is home-bar talk from the end of Prohibition. The drink itself is from 1900."],
+[4,"Rolls Royce Cocktail",1935,"Old Mr. Boston Official Bartender's Guide",["¼ French Vermouth","¼ Italian Vermouth","½ Old Mr. Boston Dry Gin","1 Dash Benedictine"],"Stir well with cracked ice and strain into 3 oz. Cocktail glass.","The brand is written into the spec. Old Mr. Boston is named in more recipes than any bottle but Angostura, every one of them in its own guides."],
+[4,"Soul Kiss Cocktail",1936,"Cocktail Fashions of 1936",["⅓ shot rye whiskey","⅓ shot Dubonnet","⅓ shot French vermouth","1 barspoon orange juice"],"Shake.","Dubonnet is a Repeal-era darling. It is named in 53 of the 112 titles here."],
+[4,"Night Cap",1936,"Sloppy Joe's Cocktails Manual, Havana",["½ of a lime juice","⅓ Brandy","⅓ Crème Cacao","⅓ Dry Gin","Drops of Absinthe"],"Shake with cracked ice and serve in Manhattan glass.","Havana English. Sloppy Joe's printed a new souvenir manual for the American trade every season."],
+[5,"Santiago Cocktail",1940,"The Official Mixer's Manual, Patrick Gavin Duffy",["1 Jigger Bacardi Rum","Juice of 1 Lime","2 Dashes Grenadine"],"Stir well with cracked ice and strain. Use glass number 2.","Glassware by number, and Bacardi by name. Cuban rum goes from nothing before 1900 to 9% of recipes by the 1950s."],
+[5,"Waldorf Cocktail",1940,"The Official Mixer's Manual, Patrick Gavin Duffy",["Juice of ¼ Lemon or ½ Lime","¼ Dry Gin","½ Swedish Punch"],"Stir well in ice and strain into glass. Use glass number 1.","Duffy's numbered glasses again. Half the drink is Swedish Punch, which was about to disappear from American shelves."],
+[5,"Stanley Cocktail",1947,"Bartender's Guide, Trader Vic",["½ oz. gin","¼ oz. grenadine","½ oz. Cuban rum","¼ oz. lemon juice"],"Shake with cracked ice; strain into chilled cocktail glass.","Ounces, a chilled glass and Cuban rum. Trader Vic's guide alone accounts for over 2,000 of the recipes in this collection."],
+[5,"Yokohama",1950,"The Bar Guide, Ted Shane",["½ oz. Orange Juice","¼ oz. Grenadine","¼ oz. Vodka","1 dash Pernod","½ oz. Dry Gin"],"Shake with cracked ice and strain.","Vodka, and Pernod standing in for absinthe by brand. Vodka is under 1% of recipes until the 1950s."],
+[5,"Affinity",1950,"The Bar Guide, Ted Shane",["½ oz. French Vermouth","2 dashes Angostura Bitters","½ oz. Italian Vermouth","½ oz. Scotch"],"Stir with cracked ice and strain. Twist of lemon peel.","A pre-war drink in post-war ounces. Still called French and Italian vermouth; dry and sweet take over soon after."],
+[5,"Daiquiri",1951,"Bottoms Up, Ted Saucier",["Juice 1 fresh lime","1 teaspoon powdered sugar","2 oz. white rum"],"Shake well with cracked ice. Strain into 3-oz. cocktail glass.","The tells are the ounces, the “white rum” and the 3-oz. cocktail glass: that is 1940s-and-later bar language. The drink is much older. It first appears in this collection in 1914, spelled Daiguiri."],
+];
+const TOASTS=["Here's to the National Bird—the swallow.","Here's to the U. S. No matter how much the population increases there's always rum for one more.","Here's to your car and my car—may they never meet.","Here's to our bootlegger—he's never low in spirits!","Here's looking at you—double!","Here's to the liquor that makes a man see double and feel single!","Here's to prohibition—drink her down!","Here's to our bills—and may we some day meet 'em.","Here's to the people who are so dumb they think Prohibition is a law.","Here's to a red nose; it indicates a horn of plenty these days!","It's a heck of a lot more fun viewing the Niagara Falls from the Canadian side!","Dash: A Dash is—I'm sorry I ever brought the matter up!","Scotch: This is also a liquid and comes from Scotland and sometimes from Hoboken!","Ice: A watery-colored solid substance used for chilling drinks.","Here's to the bootleggers. They are meeting Prohibition half way. They always add water to their hooch!","It represents thirsty years, I mean thirty years, of hard work."],X=[["Harry Craddock was once asked what was the best way to drink a Cocktail: “Quickly,” replied that great man, “while it's laughing at you!”","The Savoy Cocktail Book, 1930"],["Four of these taken in swift succession will unrevive the corpse again.","The Savoy Cocktail Book, 1930, on the Corpse Reviver No. 2"],["This Cocktail should immediately be poured down the sink before it is too late.","The Savoy Cocktail Book, 1930, on the Bunny Hug"],["To be taken before 11 a.m., or whenever steam and energy are needed.","The Savoy Cocktail Book, 1930, on the Corpse Reviver No. 1"],["So called because it will either cure Rattlesnake bite, or kill Rattlesnakes, or make you see them.","The Savoy Cocktail Book, 1930, on the Rattlesnake"],["Whiskey, that makes you shoot at your landlord—and miss him!","Life and Letters of Henry William Thomas, Mixologist, 1929"],["It's a long time between drinks!","Life and Letters of Henry William Thomas, Mixologist, 1929"],["This is a delicious and safe drink for a mixed evening party.","How to Mix Drinks, Jerry Thomas, 1862"],["This drink is very popular in the Southern States, where it is sometimes used as a cure for diarrhoea.","How to Mix Drinks, Jerry Thomas, 1862, on Burnt Brandy and Peach"]];
+const Q=[];TOASTS.forEach((t,k)=>{Q.push([t,"Judge Jr., Here’s How!, 1927"]);if(X[k])Q.push(X[k])});
+const $=s=>document.querySelector(s), el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.textContent=h;return e};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+/* stains */
+const stains=$("#stains");
+function drips(x,y,into){for(let i=0;i<7;i++){const d=el("div","drop pale"),z=rnd(4,16);d.style.cssText=`left:calc(${x}% + ${rnd(-50,50)}px);top:${y+rnd(-40,40)}px;width:${z}px;height:${z*rnd(.9,1.5)}px;opacity:${rnd(.3,.7)}`;(into||stains).appendChild(d)}}
+function splash(x,y,into){for(let i=0;i<9;i++){const d=el("div","drop"),s=i?rnd(3,13):rnd(18,30);d.style.cssText=`left:calc(${x}% + ${rnd(-60,60)}px);top:${y+rnd(-50,50)}px;width:${s}px;height:${s*rnd(.8,1.3)}px;opacity:${rnd(.35,.8)}`;(into||stains).appendChild(d)}}
+splash(90,140);
+function spill(ok){const cs=$("#cardstains"),h=$("#game").offsetHeight;(ok?splash:drips)(rnd(8,88),rnd(30,h-30),cs)}
+
+/* sound */
+let sound=false,ac;
+$("#snd").onclick=e=>{sound=!sound;e.target.textContent=sound?"Sound on":"Sound off";e.target.setAttribute("aria-pressed",sound);if(sound)clink(1)};
+function clink(ok){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;(ok?[2093,3136,4186]:[220,233]).forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?"sine":"triangle";o.frequency.value=f;g.gain.setValueAtTime(ok?.16/(i+1):.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+(ok?.9:.35));o.connect(g).connect(ac.destination);o.start(t+i*.012);o.stop(t+1)})}catch(_){}}
+
+/* game */
+const N=8;let deck,i,score;
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function start(){const by=[0,1,2,3,4,5].map(e=>shuffle(R.filter(r=>r[0]===e)));deck=shuffle([...by.map(b=>b[0]),...shuffle(by.map(b=>b[1])).slice(0,N-6)]);i=0;score=0;show()}
+function show(){const r=deck[i],st=$("#stage");st.innerHTML="";$("#round").textContent=`Round ${i+1} of ${N}`;$("#score").textContent=`Score ${score}`;
+  st.appendChild(el("h2","name",r[1]));const ul=el("ul","spec");r[4].forEach(l=>ul.appendChild(el("li","",l)));if(r[5])ul.appendChild(el("li","how",r[5]));st.appendChild(ul);
+  st.appendChild(el("p","ask","When was this version printed?"));const g=el("div","eras fresh");
+  ERAS.forEach((e,k)=>{const b=el("button");b.type="button";b.appendChild(el("b","",e[0]));b.appendChild(el("span","",e[1]));b.onclick=()=>guess(k,g);g.appendChild(b)});st.appendChild(g)}
+function guess(k,g){const r=deck[i],d=Math.abs(k-r[0]),pts=d===0?2:d===1?1:0;score+=pts;$("#score").textContent=`Score ${score}`;
+  [...g.children].forEach((b,j)=>{b.disabled=true;if(j===r[0])b.classList.add("right");else if(j===k)b.classList.add("wrong")});
+  spill(pts===2);clink(pts>0);document.querySelectorAll("#stage .spec li").forEach(markTells);
+  const rv=el("div","reveal"),s=el("div","stamp",String(r[2]));s.appendChild(el("small","",pts===2?"ON THE NOSE":pts===1?"CLOSE · 1 PT":"NOT EVEN"));rv.appendChild(s);
+  const box=el("div");box.appendChild(el("h3","",pts===2?"Two points. You've read a few of these.":pts===1?"One era off. Half credit.":"No points. Have a glass of water."));
+  box.appendChild(el("p","book",r[3]+", "+r[2]));box.appendChild(el("p","",r[6]));
+  const n=el("button","next",i+1<N?"Next drink":"Settle the tab");n.type="button";n.onclick=()=>{i++;i<N?show():end()};box.appendChild(n);rv.appendChild(box);$("#stage").appendChild(rv);n.focus({preventScroll:true})}
+const TELL=/(wine-?glass(?:es)?|pony(?:-glass)?|\bdo\.|Bogart's|gum(?:[ -]syrup)?|\blumps?\b|bar-glass|liqueur-glass(?:es)?|half-jigger|jiggers?|barspoon(?:ful)?|siphon|seltzer|\bgill\b|Gordon water|\bshot\b|\boz\.|glass number \d|3-oz\. cocktail glass|chilled cocktail glass|Pernod|Vodka|(?:Old )?Tom gin|Santa Cruz rum|\d+%|Old Mr\. Boston|Bacardi Rum|Cuban rum|white rum|Swedish Punch|Apollinaris|toasted cracker|Frappé\.|grenadine|Dubonnet|ice cream|maple syrup|Applejack|trim with fruit|serve with straws|eau de vie de Dantzig|percent)/gi;
+function markTells(li){const t=li.textContent;let last=0,m;TELL.lastIndex=0;const f=document.createDocumentFragment();while((m=TELL.exec(t))){f.appendChild(document.createTextNode(t.slice(last,m.index)));f.appendChild(el("mark","tell",m[0]));last=m.index+m[0].length}if(!last)return;f.appendChild(document.createTextNode(t.slice(last)));li.textContent="";li.appendChild(f)}
+function end(){const st=$("#stage");st.innerHTML="";$("#round").textContent="Tab settled";const max=N*2,
+  rank=score>=15?["Jerry Thomas, back from the dead","You could shelve this collection blindfolded."]:score>=11?["Head bartender","You know a gill from a jigger and it shows."]:score>=6?["Well bartender","Solid pours. Study the sweeteners."]:["Barback","Everyone starts by hauling ice."];
+  const f=el("div","final");f.appendChild(el("div","big",`${score}/${max}`));f.appendChild(el("h3","",rank[0]));f.appendChild(el("p","",rank[1]));
+  const b=el("button","next","Another round");b.type="button";b.onclick=start;f.appendChild(b);st.appendChild(f)}
+start();
+
+/* ledger chart */
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;let touchedChart=false,touchedToast=false;
+const T=DATA.trends,DEC=DATA.decades,INKS=["#2a1d12","#8a1f14","#2f5d50"];let sel=["grenadine","raspberry syrup"];
+const chips=$("#chips");Object.keys(T).forEach(n=>{const b=el("button","",n);b.type="button";b.onclick=()=>{sel.includes(n)?sel=sel.filter(x=>x!==n):(sel.push(n),sel.length>3&&sel.shift());touchedChart=true;draw(true)};chips.appendChild(b)});
+document.querySelectorAll("[data-pair]").forEach(b=>b.onclick=()=>{sel=b.dataset.pair.split("|");touchedChart=true;draw(true)});
+function draw(anim){[...chips.children].forEach(b=>b.setAttribute("aria-pressed",sel.includes(b.textContent)));
+  const W=740,H=330,L=44,Rm=205,Tp=14,Bm=34,max=Math.max(5,...sel.flatMap(n=>T[n])),top=Math.ceil(max/5)*5,x=k=>L+k*(W-L-Rm)/(DEC.length-1),y=v=>Tp+(H-Tp-Bm)*(1-v/top);
+  let s="";for(let v=0;v<=top;v+=top/5){s+=`<line x1="${L}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}" stroke="#6e5a3a" stroke-width=".7" stroke-dasharray="2 4"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="15" fill="#4a3520">${v}%</text>`}
+  DEC.forEach((d,k)=>s+=`<text x="${x(k)}" y="${H-10}" text-anchor="middle" font-size="15" fill="#4a3520">${d}s</text>`);
+  const ends=sel.map((n,q)=>({n,q,y:y(T[n][DEC.length-1])})).sort((a,b)=>a.y-b.y);for(let k=1;k<ends.length;k++)if(ends[k].y-ends[k-1].y<16)ends[k].y=ends[k-1].y+16;
+  sel.forEach((n,q)=>{const c=INKS[q%3],p=T[n].map((v,k)=>`${k?"L":"M"}${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join(" ");s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2.6" stroke-linejoin="round" class="ln"/>`;
+    T[n].forEach((v,k)=>s+=`<circle cx="${x(k)}" cy="${y(v)}" r="3.2" fill="${c}"><title>${n}, ${DEC[k]}s: ${v}%</title></circle>`);
+    const e=ends.find(z=>z.n===n);s+=`<text x="${W-Rm+10}" y="${e.y+4}" font-size="16" font-weight="700" fill="${c}">${n} ${T[n][DEC.length-1]}%</text>`});
+  $("#chart").innerHTML=s;if(anim&&!RM)document.querySelectorAll("#chart .ln").forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition="stroke-dashoffset 1.5s ease-out";p.style.strokeDashoffset=0})}
+draw();
+
+/* back bar */
+const HIST={"Angostura": ["A German army surgeon serving under Simón Bolívar, Johann Siegert, worked it up as a tonic in the Venezuelan town of Angostura and started selling it in 1824. The works moved to Port of Spain, Trinidad, in 1875 and never left.", "The 1862 Jerry Thomas calls for Boker's (misprinted “Bogart's”). By his 1887 edition the same drinks ask for Angostura. The collection also holds two of the company's own recipe books, from 1909 and 1939."], "Chartreuse": ["Carthusian monks have made it since 1737 from a recipe handed to the order in 1605. France expelled them in 1903 and they carried on in Tarragona, Spain.", "Books specify yellow or green by name from the 1890s on. The Last Word, a quarter green Chartreuse, is printed exactly once in all 133 books: Bottoms Up, 1951."], "Bénédictine": ["Created in 1863 by a Normandy wine merchant, Alexandre Le Grand, who dressed it in a story about the monks of Fécamp abbey and put D.O.M. on the label. The monastic tale is generally treated as marketing.", "It is in 86 of 112 titles, level with Chartreuse. Judge Jr. gives it a fifth of the Mule's Hind Leg in 1927, next to applejack and maple syrup."], "Cointreau": ["The distillery was set up near Angers in 1849 by the brothers Adolphe and Édouard-Jean Cointreau. The orange liqueur was first bottled in 1875, originally as Curaçao Blanco Triple Sec.", "The Sidecar first appears here in Vermeire, 1922. Le Barman Universel has no Sidecar or White Lady in 1923 and both by 1929."], "Bacardi": ["Founded in Santiago de Cuba in 1862 by Facundo Bacardí Massó. American tourists drinking in Cuba during Prohibition drove its growth; the family left after the Cuban government seized the company's assets in October 1960.", "First named here in Jack's Manual, 1910. The Old Waldorf bar book mentions it 13 times in 1931 and 99 times in the 1934 Repeal edition. Judge Jr. calls it “McCarty”."], "Dubonnet": ["First sold in 1846 by Joseph Dubonnet, answering a French government contest for a way to get Foreign Legionnaires in North Africa to take their quinine. Gin and Dubonnet was later the daily drink of Queen Elizabeth II.", "It barely registers before 1910 and is in 53 of 112 titles by the end. Cocktail Fashions of 1936 puts it in the Soul Kiss with rye and French vermouth."], "Apollinaris": ["A sparkling spring found by chance in 1852 in Georg Kreuzberg's vineyard at Bad Neuenahr, Germany, and sold as “The Queen of Table Waters”. Coca-Cola owns it now.", "The only mixer on the board. Before “club soda” was a phrase, bartenders asked for it by name: Muckensturm's 1906 Brandy Fizz says to “fizz with Apollinaris”."], "Plymouth": ["Made at the Black Friars Distillery in Plymouth, Devon, a gin distillery since 1793 in a building dating to 1431. The Royal Navy carried it, and the firm traded as Coates & Co. until 2004.", "The Savoy writes Plymouth into specific drinks, the Blenton among them, where most of its gin recipes just say dry gin."], "Fernet-Branca": ["Formulated in Milan in 1845 by Bernardino Branca, a self-taught herbalist. It caught on in the United States after 1919 because pharmacies could sell it as medicine.", "Mostly it appears in the back-of-book lists of bitters. As a cocktail ingredient its moment is the Hanky Panky, first printed here in the Savoy, 1930."], "Grand Marnier": ["Created in 1880 by Alexandre Marnier-Lapostolle from Cognac and bitter orange. César Ritz is reported to have suggested the name. Campari Group moved to buy the company in 2016.", "Named in 38 titles. The English book 1800 and All That (1937) alone accounts for about a fifth of every mention."], "Gordon's": ["Alexander Gordon opened his distillery in Southwark, London, in 1769. The firm merged with Tanqueray in 1898 and opened its first American distillery in Linden, New Jersey, in 1934, the year after Repeal.", "Judge Jr.'s 1927 glossary renames gin “Gordon water”. A 1949 Belgian book, Bauwens' Livre de Cocktails, writes Gordon's into nearly every gin recipe."], "Peychaud's": ["Created in New Orleans around 1849 to 1857 by Antoine Amédée Peychaud, a Creole apothecary from Saint-Domingue. It is the signature bitters of the Sazerac and is now made at Buffalo Trace in Kentucky.", "Kappeler's 1909 Manhattan offers a choice: “Peychaud or Angostura bitters”. Judge Jr. gives the Manhattan a dash of Peychaud outright."], "Pernod": ["Henri-Louis Pernod and Daniel-Henri Dubied opened the first absinthe distillery at Couvet, Switzerland, in 1797. France banned absinthe in 1915 and the firm turned to anise liqueur.", "Older books say absinthe. After the bans the brand name takes over as the stand-in: nearly half of all Pernod mentions in the collection come from Trader Vic's 1947 guide."], "Old Mr. Boston": ["The distillery was founded in Roxbury, Boston, in 1933, the year of Repeal, by Irwin “Red” Benjamin and Hyman C. Berkowitz. Its Official Bartender's Guide followed in 1935. Sazerac has owned the brand since 2009.", "The guide writes the house label into gin, whiskey and liqueur specs alike, which is how one company reaches 1,267 recipe mentions from three printings."]};
+$("#nworks").textContent=DATA.nworks;const DN=DEC.length,RH=36,SHOW=12,BR=DATA.brands.map(b=>({n:b[0],w:b[1],r:b[2],d:b[3],c:b[3].map((x,k)=>b[3].slice(0,k+1).reduce((p,q)=>p+q,0))}));
+const WC=DATA.wd.map((x,k)=>DATA.wd.slice(0,k+1).reduce((p,q)=>p+q,0));let di=DN-1,mentions=false,picked=null,timer=null,played=false;
+const box=$("#brands");box.style.height=(SHOW*RH)+"px";
+BR.forEach(b=>{const r=el("button","brow");r.type="button";r.appendChild(el("span","",b.n));const wrap=el("div"),w=el("div","bar2");wrap.appendChild(w);r.appendChild(wrap);r.appendChild(el("span","n","0"));r.onclick=()=>{picked=b;stop();race()};b.el=r;b.bar=w;b.num=r.lastChild;box.appendChild(r)});
+DEC.forEach((d,k)=>{const t=el("button","",String(d).slice(2)+"s");t.type="button";t.title=d+"s";t.onclick=()=>{stop();setMode(false);di=k;race()};$("#ticks").appendChild(t)});
+function val(b){return mentions?b.r:b.c[di]}
+function race(){const live=BR.filter(b=>val(b)>0&&(mentions||b.n!=="Old Mr. Boston"||false)).sort((a,b)=>val(b)-val(a)||b.w-a.w),max=Math.max(1,...live.map(val));
+  BR.forEach(b=>{const k=live.indexOf(b),on=k>-1&&k<SHOW;b.el.style.transform=`translateY(${(on?k:SHOW)*RH}px)`;b.el.style.opacity=on?1:0;b.el.style.pointerEvents=on?"auto":"none";b.el.tabIndex=on?0:-1;b.bar.style.width=(100*val(b)/max)+"%";b.num.textContent=val(b).toLocaleString();b.el.classList.toggle("pick",b===picked);b.el.classList.toggle("house",mentions&&b.n==="Old Mr. Boston")});
+  $("#decade").textContent=mentions?"All years":DEC[di]+"s";$("#sofar").textContent=mentions?"every recipe that names the bottle":`${WC[di]} of ${DATA.nworks} titles printed so far`;
+  [...$("#ticks").children].forEach((t,k)=>t.setAttribute("aria-pressed",!mentions&&k===di));detail()}
+function detail(){const p=$("#detail");p.innerHTML="";if(!picked){p.textContent="Tap a bottle for its history and what the books say about it.";return}
+  const b=picked,pk=b.d.map((x,k)=>DATA.wd[k]>=7?x/DATA.wd[k]:0),best=pk.indexOf(Math.max(...pk)),h=HIST[b.n];
+  p.appendChild(el("b","dn",b.n));p.appendChild(el("span","ds",`Named in ${b.w} titles and ${b.r.toLocaleString()} recipes. Strongest decade: the ${DEC[best]}s, in ${b.d[best]} of the ${DATA.wd[best]} titles printed then.`));
+  if(h){p.appendChild(el("span","dh",h[0]));const i=el("span","di");i.appendChild(el("i","","In the books. "));i.appendChild(document.createTextNode(h[1]));p.appendChild(i)}}
+function stop(){clearInterval(timer);timer=null;$("#play").textContent="Play the century"}
+function play(){stop();setMode(false);di=0;race();$("#play").textContent="Pause";timer=setInterval(()=>{if(di>=DN-1){stop();return}di++;race()},RM?1:1150)}
+function setMode(m){mentions=m;$("#mode").setAttribute("aria-pressed",m);$("#mode").textContent=m?"Back to counting titles":"Count every recipe mention"}
+$("#play").onclick=()=>timer?stop():play();$("#mode").onclick=()=>{stop();setMode(!mentions);di=DN-1;race()};race();
+$("#boston").textContent=`Count every recipe mention and Old Mr. Boston lands second only to Angostura, with ${DATA.boston.toLocaleString()} recipes. All of them are in its own guides, where it is written into gin, whiskey and liqueur specs alike. Counting titles is the honest measure.`;
+
+/* toasts */
+let tq=0;const pour=()=>{tq=(tq+1)%Q.length;$("#quote").textContent=Q[tq][0];$("#qsrc").textContent=Q[tq][1]};$("#pour").onclick=()=>{touchedToast=true;pour();clink(1)};
+
+/* movement */
+const seen=(n,f,o)=>{if(!("IntersectionObserver" in window)){f();return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){f(e.target);if(!o)io.unobserve(e.target)}}),{threshold:.3});(n.length==null?[n]:[...n]).forEach(x=>io.observe(x))};
+function grow(){BR.forEach(b=>{b.bar.style.transition="none";b.bar.style.width="0"});box.getBoundingClientRect();BR.forEach(b=>b.bar.style.transition="");race()}
+let bbOut=-1e9,bbIn=false;if("IntersectionObserver" in window&&!RM)new IntersectionObserver(e=>{const now=e[0].isIntersecting;if(now&&!bbIn&&!timer&&performance.now()-bbOut>4000)grow();if(!now&&bbIn)bbOut=performance.now();bbIn=now},{threshold:.25}).observe($("#back-bar"));
+seen(document.querySelectorAll(".rule"),r=>{if(!RM&&!(r.nextElementSibling&&r.nextElementSibling.id==="toasts"))splash(rnd(8,90),r.offsetTop+rnd(-20,20))});
+const PAIRS=[...document.querySelectorAll("[data-pair]")].map(b=>b.dataset.pair.split("|"));let pk=0,chartIn=false,toastIn=false;
+if("IntersectionObserver" in window){new IntersectionObserver(e=>{const was=chartIn;chartIn=e[0].isIntersecting;if(chartIn&&!was)draw(true)},{threshold:.4}).observe($("#chart"));new IntersectionObserver(e=>toastIn=e[0].isIntersecting,{threshold:.5}).observe($("#toasts"))}
+if(!RM){setInterval(()=>{if(chartIn&&!touchedChart){pk=(pk+1)%PAIRS.length;sel=PAIRS[pk];draw(true)}},4200);setInterval(()=>{if(toastIn&&!touchedToast){const q=$("#quote");q.classList.add("out");setTimeout(()=>{pour();q.classList.remove("out")},350)}},6500);
+  let tick=false;addEventListener("scroll",()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{stains.style.transform=`translateY(${scrollY*.08}px)`;tick=false})},{passive:true})}
+</script>
+</body>
+</html>
